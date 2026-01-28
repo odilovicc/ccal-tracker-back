@@ -25,6 +25,14 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6',
+            'calorie_target' => 'nullable|integer|min:0',
+            'protein_target' => 'nullable|numeric|min:0',
+            'fats_target' => 'nullable|numeric|min:0',
+            'carbs_target' => 'nullable|numeric|min:0',
+            'calorieTarget' => 'nullable|integer|min:0',
+            'proteinTarget' => 'nullable|numeric|min:0',
+            'fatsTarget' => 'nullable|numeric|min:0',
+            'carbsTarget' => 'nullable|numeric|min:0',
         ]);
 
         if ($validator->fails()) {
@@ -35,6 +43,10 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'calorie_target' => $request->input('calorie_target', $request->input('calorieTarget')),
+            'protein_target' => $request->input('protein_target', $request->input('proteinTarget')),
+            'fats_target' => $request->input('fats_target', $request->input('fatsTarget')),
+            'carbs_target' => $request->input('carbs_target', $request->input('carbsTarget')),
         ]);
 
         $token = auth('api')->login($user);
